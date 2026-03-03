@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <title>Recetario Médico - SSU UNSXX</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/recetas.css" />
+  </head>
+    <!-- HEADER SUPERIOR FIJO -->
+    <header class="app-header">
+      <div class="header-logo">
+        <span>🏥 SSU Sistema Médico</span>
+      </div>
+      <div class="header-actions">
+        <!-- Grupo Archivo -->
+        <button class="header-btn success" onclick="guardarReceta()" title="Guardar receta actual">
+          💾 Guardar
+        </button>
+        <button class="header-btn" onclick="imprimirReceta()" title="Imprimir receta">
+          🖨️ Imprimir
+        </button>
+        
+        <div class="header-divider"></div>
+        
+        <!-- Grupo Edición -->
+        <button class="header-btn danger-light" onclick="limpiarFormulario()" title="Limpiar todos los campos">
+          🧹 Limpiar
+        </button>
+      </div>
+    </header>
+
+    <div class="container main-content-adjusted">
+      <!-- FORMULARIO DE RECETA -->
+      <div class="hoja receta-form">
+        <div class="header-institucional">
+          <div class="header-left">
+            <img
+              src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQuHtSV9CegBFAIc2r2DIkM4_YbX82BzcIE3w&s"
+              alt="Escudo UNSXX"
+            />
+            <div class="header-text">
+              SEGURO SOCIAL UNIVERSITARIO<br />
+              <span class="recetario-title">RECETARIO Nro. <span id="nroReceta">-----</span></span>
+            </div>
+          </div>
+          <div class="fecha-emision">
+            <span>Emitido en:</span>
+            <span id="fechaEmision"></span>
+          </div>
+        </div>
+
+        <div class="receta-encabezado">
+          <!-- FILA 1 -->
+          <div class="campo-receta large">
+            <label>A Favor de:</label>
+            <input type="text" id="nombrePaciente" placeholder="Nombre completo del paciente" />
+          </div>
+          <div class="campo-receta">
+            <label>INT</label>
+            <input type="text" id="interno" placeholder="Cod. Interno" />
+          </div>
+
+          <!-- FILA 2 -->
+          <div class="campo-receta">
+            <label>Matrícula:</label>
+            <input type="text" id="matricula" placeholder="Nro. de matrícula" />
+          </div>
+          <div class="campo-receta">
+            <label>Tipo paciente:</label>
+            <select id="tipoPaciente">
+              <option value="TITULAR">TITULAR</option>
+              <option value="BENEFICIARIO">BENEFICIARIO</option>
+              <option value="UNIVERSITARIO">UNIVERSITARIO</option>
+              <option value="PARTICULAR">PARTICULAR</option>
+            </select>
+          </div>
+          <div class="campo-receta">
+            <label>Fecha consulta:</label>
+            <input type="date" id="fechaConsulta" />
+          </div>
+
+          <!-- FILA 3 -->
+          <div class="campo-receta">
+            <label>Procedencia:</label>
+            <select id="procedimiento">
+              <option value="CONSULTA">CONSULTA INTERNA</option>
+              <option value="CONSULTA EXTERNA">CONSULTA EXTERNA</option>
+              <option value="EMERGENCIA">EMERGENCIA</option>
+              <option value="HOSPITALIZACION">HOSPITALIZACION</option>
+            </select>
+          </div>
+          <div class="campo-receta large">
+            <label>Médico:</label>
+            <input type="text" id="medicoNombre" placeholder="Nombre completo del médico" />
+          </div>
+        </div>
+
+        <!-- TABLA DE MEDICAMENTOS -->
+        <div class="table-wrap">
+          <table id="tablaMedicamentos">
+            <thead>
+              <tr>
+                <th style="width: 40px">Nº</th>
+                <th style="width: 300px">Medicación</th>
+                <th style="width: 60px">Cant</th>
+                <th>Indicación</th>
+                <th style="width: 120px">Vía</th>
+                <th style="width: 40px">
+                  <button class="btn success btn-add-med" onclick="agregarMedicamento()">+</button>
+                </th>
+              </tr>
+            </thead>
+            <tbody id="bodyMedicamentos">
+              <tr>
+                <td>1</td>
+                <td><input type="text" class="table-input med-nombre" placeholder="Nombre del medicamento" /></td>
+                <td><input type="number" class="table-input med-cant" value="1" min="1" /></td>
+                <td><input type="text" class="table-input med-indicacion" placeholder="Indicaciones de uso" /></td>
+                <td>
+                  <select class="table-input med-via">
+                    <option value="ORAL">ORAL</option>
+                    <option value="INTRAMUSCULAR">INTRAMUSCULAR</option>
+                    <option value="INTRAVENOSA">INTRAVENOSA</option>
+                    <option value="TOPICA">TÓPICA</option>
+                    <option value="SUBCUTANEA">SUBCUTÁNEA</option>
+                    <option value="SUBLINGUAL">SUBLINGUAL</option>
+                    <option value="INHALATORIA">INHALATORIA</option>
+                    <option value="RECTAL">RECTAL</option>
+                    <option value="OFTALMICA">OFTÁLMICA</option>
+                    <option value="OTICA">ÓTICA</option>
+                  </select>
+                </td>
+                <td>
+                  <button class="btn danger btn-remove-med" onclick="eliminarMedicamento(this)">×</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- FIRMAS -->
+        <div class="firmas-section">
+          <div class="firma-box">
+            <div class="firma-linea"></div>
+            <span>Recibí conforme</span>
+          </div>
+          <div class="firma-box">
+            <div class="firma-linea"></div>
+            <span>Firma</span>
+          </div>
+          <div class="firma-box firma-medico">
+            <span class="firma-titulo">Firma Médico:</span>
+            <div class="medico-info">
+              <span id="firmaDoctor"></span>
+              <span id="firmaRegistro"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- BOTONES TRASLADADOS AL HEADER -->
+      </div>
+
+      <!-- LISTA DE RECETAS -->
+      <div class="hoja recetas-lista">
+        <div class="lista-header">
+          <h2>📋 Recetas Emitidas</h2>
+          <div class="lista-controles">
+            <input type="text" id="buscarReceta" placeholder="🔍 Buscar paciente..." />
+            <button class="btn" onclick="actualizarListaRecetas()">🔄 Actualizar</button>
+          </div>
+        </div>
+        
+        <div class="lista-info">
+          <span id="ultimaActualizacion">Última actualización: --</span>
+          <span id="totalRecetas">Total: 0 recetas</span>
+        </div>
+
+        <div class="table-wrap">
+          <table id="tablaRecetas">
+            <thead>
+              <tr>
+                <th>Nro</th>
+                <th>Fecha</th>
+                <th>Paciente</th>
+                <th>Matrícula</th>
+                <th>Tipo</th>
+                <th>Médico</th>
+                <th>Medicamentos</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="bodyRecetas">
+              <tr>
+                <td colspan="8" class="no-data">Cargando recetas...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <script src="js/recetas.js"></script>
+  </body>
+</html>

@@ -1,0 +1,7 @@
+servidor en funcionamiento:
+
+http://desktop-cd6eqio.local/sistema-medico/SSU-UNSXX%20INFORME%20MEDICO-V2.html
+
+servidor local:
+
+http://192.168.1.66/sistema-medico/SSU-UNSXX%20INFORME%20MEDICO-V2.HTML

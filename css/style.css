@@ -1,0 +1,625 @@
+:root {
+        --bg: #f0f3f7;
+        --card: #fff;
+        --accent: #0f4c81;
+        --muted: #555;
+        --success: #28a745;
+        --danger: #dc3545;
+        --warning: #ffc107;
+      }
+      body {
+        font-family: "Segoe UI", Arial, sans-serif;
+        background: var(--bg);
+        margin: 0;
+        padding: 20px;
+        display: flex;
+        justify-content: center;
+      }
+      .container {
+        width: 100%;
+        max-width: 1400px;
+      }
+      .hoja {
+        width: 100%;
+        background: var(--card);
+        box-shadow: 0 0 15px rgba(0, 0, 0, 0.12);
+        border-radius: 10px;
+        padding: 18px 22px;
+        box-sizing: border-box;
+        margin-bottom: 20px;
+      }
+      h1 {
+        text-align: center;
+        color: var(--accent);
+        margin: 10px 0;
+        font-size: 22px;
+      }
+      h2 {
+        color: var(--accent);
+        font-size: 18px;
+        margin: 15px 0 10px;
+      }
+      h3 {
+        color: var(--accent);
+        font-size: 16px;
+        margin: 10px 0;
+      }
+      .header-institucional {
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        border-bottom: 2px solid var(--accent);
+        padding-bottom: 8px;
+        margin-bottom: 15px;
+      }
+      .header-institucional img {
+        width: 85px;
+        height: auto;
+        margin-right: 18px;
+      }
+      .header-text {
+        font-weight: bold;
+        line-height: 1.4;
+        font-size: 15px;
+        color: var(--accent);
+      }
+      .table-wrap {
+        overflow: auto;
+        border: 1px solid #d6dde6;
+        border-radius: 8px;
+        padding: 6px;
+        background: #fff;
+        margin-bottom: 15px;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 12px;
+      }
+      thead th {
+        background: #e9f0f8;
+        padding: 6px;
+        border: 1px solid #d6dde6;
+        text-align: center;
+        font-weight: 600;
+      }
+      tbody td {
+        padding: 5px;
+        border: 1px solid #e5ebf2;
+        text-align: center;
+      }
+      input.table-input,
+      select.table-input {
+        width: 100%;
+        border: 1px solid #ccc;
+        padding: 2px 4px;
+        font-size: 12px;
+        text-align: center;
+        box-sizing: border-box;
+      }
+      /* Ocultar flecha del select de sexo */
+      select.table-input.no-arrow {
+        -webkit-appearance: none;
+        -moz-appearance: none;
+        appearance: none;
+        background-image: none;
+        padding-right: 4px;
+      }
+      select.table-input.no-arrow::-ms-expand {
+        display: none;
+      }
+      input.table-input[name="nombre"] {
+        width: 230px;
+        text-align: left;
+      }
+      button.btn {
+        background: var(--accent);
+        color: white;
+        border: none;
+        padding: 8px 14px;
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 13px;
+        margin: 4px;
+        transition: all 0.3s;
+      }
+      button.btn:hover {
+        opacity: 0.9;
+        transform: translateY(-1px);
+      }
+      button.btn.success {
+        background: var(--success);
+      }
+      button.btn.danger {
+        background: var(--danger);
+      }
+      button.btn.warning {
+        background: var(--warning);
+        color: #000;
+      }
+      .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 15px;
+        margin: 15px 0;
+      }
+      .stats-card {
+        background: #f9f9f9;
+        border: 1px solid #ccc;
+        border-radius: 8px;
+        padding: 15px;
+      }
+      canvas {
+        width: 100% !important;
+        max-height: 300px !important;
+      }
+      .hidden {
+        display: none !important;
+      }
+      .encabezado {
+        display: flex;
+        gap: 20px;
+        margin: 15px 0;
+        flex-wrap: wrap;
+      }
+      .columna {
+        flex: 1;
+        min-width: 250px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .campo {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .campo label {
+        font-weight: 600;
+        min-width: 100px;
+      }
+      .campo input,
+      .campo select {
+        flex: 1;
+        padding: 4px 8px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+      }
+      .botones {
+        text-align: center;
+        margin: 15px 0;
+        padding: 10px;
+        background: #f5f5f5;
+        border-radius: 8px;
+      }
+      .filtros {
+        background: #e9f0f8;
+        padding: 15px;
+        border-radius: 8px;
+        margin-bottom: 20px;
+        display: flex;
+        gap: 20px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+      .filtros label {
+        font-weight: 600;
+        color: var(--accent);
+      }
+      .filtros select,
+      .filtros input {
+        padding: 6px 12px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        font-size: 13px;
+      }
+      .alert {
+        padding: 12px 20px;
+        border-radius: 6px;
+        margin: 15px 0;
+        font-weight: 500;
+      }
+      .alert-success {
+        background: #d4edda;
+        color: #155724;
+        border: 1px solid #c3e6cb;
+      }
+      .alert-info {
+        background: #d1ecf1;
+        color: #0c5460;
+        border: 1px solid #bee5eb;
+      }
+      .alert-warning {
+        background: #fff3cd;
+        color: #856404;
+        border: 1px solid #ffeaa7;
+      }
+      .report-summary {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 15px;
+        margin: 20px 0;
+      }
+      .summary-card {
+        background: linear-gradient(135deg, var(--accent) 0%, #1a5a9e 100%);
+        color: white;
+        padding: 20px;
+        border-radius: 10px;
+        text-align: center;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      }
+      .summary-card h3 {
+        color: white;
+        margin: 0 0 10px;
+        font-size: 14px;
+        opacity: 0.9;
+      }
+      .summary-card .value {
+        font-size: 32px;
+        font-weight: bold;
+        margin: 10px 0;
+      }
+      .summary-card .label {
+        font-size: 12px;
+        opacity: 0.8;
+      }
+      @media print {
+        @page {
+          size: legal landscape;
+          margin: 0; /* Margen cero para aprovechar todo el papel */
+        }
+        body {
+          background: white;
+          padding: 10mm; /* Padding interno simulando margen */
+          -webkit-print-color-adjust: exact; /* Forzar impresión de colores de fondo */
+          print-color-adjust: exact;
+        }
+        .btn, .botones, .filtros, .alert {
+          display: none !important;
+        }
+        .container {
+          max-width: 100%;
+          width: 100%;
+        }
+        .hoja {
+          box-shadow: none;
+          border: none;
+          padding: 0;
+          margin: 0;
+          width: 100%;
+        }
+        
+        /* Asegurar que la tabla ocupe todo el ancho */
+        .table-wrap {
+            border: none;
+            overflow: visible;
+        }
+        /* Mostrar textos completos de patología y diagnóstico en impresión */
+          table {
+            font-size: 10px;
+            width: 100% !important;
+          }
+          /* Asegurar que los inputs se vean como cajas transparentes o limpias pero legibles */
+          input, select, textarea {
+             border: 1px solid #ccc !important; /* Mantener borde suave si se desea estilo formulario */
+             background: transparent !important;
+             display: inline-block !important; /* Asegurar visibilidad */
+             font-size: 9px !important;
+             color: #000 !important;
+          }
+        /* Vamos a necesitar spans para el encabezado también o usar un hack */
+        /* Mejor estrategia: Antes de imprimir, copiar valores a atributos data o crear spans al vuelo */
+      }
+      @media (max-width: 768px) {
+        .encabezado {
+          flex-direction: column;
+        }
+        .filtros {
+          flex-direction: column;
+          align-items: stretch;
+        }
+        .summary-card .value {
+          font-size: 24px;
+        }
+      }
+
+      /* Modal Style */
+      .modal {
+        display: none; 
+        position: fixed; 
+        z-index: 1000; 
+        left: 0;
+        top: 0;
+        width: 100%; 
+        height: 100%; 
+        overflow: auto; 
+        background-color: rgb(0,0,0); 
+        background-color: rgba(0,0,0,0.5); 
+      }
+      .modal-content {
+        background-color: #fefefe;
+        margin: 5% auto; 
+        padding: 20px;
+        border: 1px solid #888;
+        width: 90%; 
+        max-width: 1200px;
+        border-radius: 8px;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        max-height: 85vh;
+        overflow-y: auto;
+      }
+      .close-modal {
+        color: #aaa;
+        float: right;
+        font-size: 28px;
+        font-weight: bold;
+      }
+      .close-modal:hover,
+      .close-modal:focus {
+        color: black;
+        text-decoration: none;
+        cursor: pointer;
+      }
+
+      /* =========================================
+         HEADER PREMIUM (Glassmorphism)
+         ========================================= */
+      .app-header {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 65px;
+        background: rgba(15, 76, 129, 0.9); /* Azul con transparencia */
+        backdrop-filter: blur(10px); /* Desenfoque de fondo */
+        -webkit-backdrop-filter: blur(10px);
+        color: white;
+        display: flex;
+        align-items: center;
+        padding: 0 25px;
+        z-index: 1000;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+        justify-content: space-between;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .header-logo {
+        font-weight: 800;
+        font-size: 20px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        letter-spacing: -0.5px;
+      }
+
+      .header-actions {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      
+      .header-divider {
+        width: 1px;
+        height: 30px;
+        background: rgba(255,255,255,0.2);
+        margin: 0 10px;
+      }
+
+      .header-btn {
+        background: rgba(255,255,255,0.08);
+        border: 1px solid rgba(255,255,255,0.15);
+        color: white;
+        padding: 8px 16px;
+        border-radius: 8px;
+        font-size: 13px;
+        font-weight: 500;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        font-family: inherit;
+      }
+
+      .header-btn:hover {
+        background: rgba(255,255,255,0.2);
+        border-color: rgba(255,255,255,0.3);
+        transform: translateY(-2px);
+        box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+      }
+
+      .header-btn:active {
+        transform: translateY(0);
+      }
+      
+      /* Colores refinados */
+      .header-btn.success {
+        background: #2ea44f;
+        border-color: #2ea44f;
+        font-weight: 600;
+      }
+      
+      .header-btn.success:hover {
+        background: #2c974b;
+      }
+
+      .header-btn.danger-light {
+        color: #ff8a8a;
+      }
+
+      .header-btn.danger-light:hover {
+        background: rgba(220, 53, 69, 0.2);
+        color: #ffbaba;
+      }
+      
+      .header-btn.special-btn {
+        background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        color: white;
+        border: none;
+        font-weight: 700;
+      }
+
+      /* Botón de Inicio dinámico */
+      .home-btn {
+          background: white;
+          color: #0f4c81;
+          font-weight: 700;
+      }
+
+      .home-btn:hover {
+          background: #f0f3f7;
+          color: #0f4c81;
+      }
+      
+      /* Ajuste principal para no quedar debajo del header */
+      .main-content-adjusted {
+        margin-top: 85px !important;
+        position: relative;
+        z-index: 1;
+      }
+      
+      /* Ajuste responsive para móviles */
+      @media (max-width: 900px) {
+        .app-header {
+           height: auto;
+           flex-direction: column;
+           padding: 10px;
+           gap: 10px;
+        }
+        
+        .header-actions {
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        
+        .main-content-adjusted {
+            margin-top: 140px !important; /* Más espacio en móvil */
+        }
+      }
+
+      /* =========================================
+         MEJORAS DE IMPRESIÓN (Critical Fix)
+         ========================================= */
+      @media print {
+        @page {
+          size: landscape; /* Forzar horizontal para tablas anchas */
+          margin: 1cm;
+        }
+
+        body {
+          background: white;
+          padding: 0;
+          margin: 0;
+          font-family: "Times New Roman", Serif; /* Fuente más legible impresa */
+          font-size: 10pt;
+        }
+
+        /* Ocultar elementos de interfaz */
+        .btn, 
+        .botones, 
+        .filtros, 
+        .alert,
+        .close-modal,
+        #offlineBanner,
+        .toolbar-reorganizada,
+        .app-header { /* Asegurar que el header fijo se oculte */
+          display: none !important;
+        }
+
+        .container {
+          max-width: 100%;
+          width: 100%;
+          padding: 0;
+          margin: 0;
+        }
+
+        .hoja {
+          box-shadow: none;
+          border: none;
+          padding: 0;
+          margin: 0;
+          width: 100%;
+        }
+        
+        /* CORRECCIÓN PRINCIPAL: Permitir que la tabla fluya */
+        .table-wrap {
+            border: none;
+            overflow: visible !important; /* CLAVE: Permite ver todo el contenido */
+            height: auto !important;
+            max-height: none !important;
+            display: block;
+        }
+
+        table {
+          width: 100% !important;
+          border-collapse: collapse;
+          font-size: 9pt; /* Letra un poco más chica para que entre todo */
+          table-layout: auto; /* Dejar que el navegador ajuste columnas */
+        }
+        
+        thead {
+            display: table-header-group; /* Repetir encabezado en cada página */
+        }
+        
+        tr {
+            page-break-inside: avoid; /* Tratar de no cortar filas a la mitad */
+        }
+
+        thead th {
+          background-color: #2c5f8d !important; /* Azul institucional en impresión */
+          color: white !important;
+          border: 1px solid #1a3a5a !important;
+          font-weight: bold;
+          text-transform: uppercase;
+          -webkit-print-color-adjust: exact;
+          print-color-adjust: exact;
+        }
+
+        tbody td {
+          border: 1px solid #d6dde6 !important;
+          padding: 6px;
+          color: black !important;
+        }
+
+        /* Estilo para las filas alternas para mejor lectura impresa */
+        tbody tr:nth-child(even) {
+            background-color: #f8fafc !important;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+        }
+
+        /* Ajuste de Estadísticas para Impresión */
+        .stats-grid {
+            display: grid !important;
+            grid-template-columns: repeat(2, 1fr) !important; /* Forzar 2 columnas */
+            gap: 10px !important;
+            margin: 10px 0 !important;
+        }
+        .stats-card {
+            padding: 8px !important;
+            border: 1px solid #eee !important;
+            height: auto !important;
+            break-inside: avoid; /* Evitar que una caja se parta entre dos hojas */
+        }
+        .stats-card h3 {
+            font-size: 12px !important;
+            margin-bottom: 5px !important;
+        }
+        canvas {
+            max-height: 180px !important; /* Gráficos un poco más pequeños */
+            width: 100% !important;
+            height: 180px !important;
+        }
+
+        /* Asegurar que el reporte detallado no tenga scroll en impresión */
+        #contenedorGlobal .table-wrap,
+        #vistaReportes .table-wrap {
+            max-height: none !important;
+            overflow: visible !important;
+        }
+
+        /* Ocultar el botón de estadísticas globales al imprimir */
+        #contenedorGlobal .btn {
+            display: none !important;
+        }
+      }

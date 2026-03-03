@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <title>Sistema de Informes Médicos - SSU UNSXX</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels"></script>
+    <link rel="stylesheet" href="css/style.css">
+  </head>
+  <body>
+    <!-- HEADER SUPERIOR FIJO -->
+    <header class="app-header">
+      <div class="header-logo">
+        <span>SSU Sistema Médico</span>
+      </div>
+      <div class="header-actions">
+        <!-- Navegación Principal -->
+        <button class="header-btn home-btn" id="homeBtn" title="Volver al Inicio">
+          🏠 Inicio
+        </button>
+
+        <div class="header-divider"></div>
+
+        <!-- Grupo Archivo -->
+        <button class="header-btn success" id="guardarDiaBtn" title="Guardar informe actual">
+          💾 Guardar
+        </button>
+        <button class="header-btn" onclick="imprimirInformeDiario()" title="Imprimir informe">
+          🖨️ Imprimir
+        </button>
+        <button class="header-btn secondary" id="importarBtn" onclick="document.getElementById('fileImport').click()" title="Importar respaldo">
+          📂 Importar
+        </button>
+        
+        <div class="header-divider"></div>
+        
+        <!-- Grupo Edición -->
+        <button class="header-btn" id="addRowBtn" title="Añadir una fila a la tabla">
+          ➕ Fila
+        </button>
+        <button class="header-btn danger-light" id="removeLastRowBtn" title="Eliminar última fila">
+          ➖ Eliminar
+        </button>
+        <button class="header-btn danger-light" id="clearBtn" title="Limpiar todos los campos">
+          🧹 Limpiar
+        </button>
+
+        <div class="header-divider"></div>
+
+        <!-- Grupo Reportes -->
+        <button class="header-btn" id="showStatsBtn" title="Ver estadísticas del día">
+          📊 Estadísticas
+        </button>
+        <button class="header-btn warning" id="verReportesBtn" title="Ver historial de reportes">
+          📅 Historial
+        </button>
+
+        <div class="header-divider"></div>
+
+        <!-- Grupo Especial -->
+        <button class="header-btn special-btn" onclick="window.open('recetas.html', '_blank')" title="Abrir módulo de recetas">
+          💊 Recetas
+        </button>
+      </div>
+      
+      <!-- Input oculto para importación -->
+      <input type="file" id="fileImport" accept=".json" style="display: none" onchange="procesarImportacion(this)" />
+    </header>
+
+    <div class="container main-content-adjusted">
+      <!-- VISTA 1: INFORME DIARIO -->
+      <div id="vistaDiario">
+        <div class="hoja">
+          <div class="header-institucional">
+            <img
+              src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQuHtSV9CegBFAIc2r2DIkM4_YbX82BzcIE3w&s"
+              alt=""
+            />
+            <div class="header-text">
+              SEGURO SOCIAL UNIVERSITARIO<br />UNIVERSIDAD NACIONAL "SIGLO
+              XX"<br />Llallagua - Potosí - Bolivia
+            </div>
+          </div>
+
+          <!-- BANNER OFFLINE -->
+          <div id="offlineBanner" style="display:none; background: #fff3cd; color: #856404; padding: 10px; margin-bottom: 15px; border: 1px solid #ffeeba; border-radius: 6px; text-align: center;">
+             <!-- Se llena con JS -->
+          </div>
+
+          <h1>📋 INFORME DIARIO DE CONSULTA MÉDICA</h1>
+
+          <div class="encabezado">
+            <div class="columna">
+              <div class="campo">
+                <label>Servicio:</label
+                ><input id="servicio" placeholder="Área médica" />
+              </div>
+              <div class="campo">
+                <label>Médico Dr.:</label
+                ><input id="medico" placeholder="Nombre del Médico" />
+              </div>
+              <div class="campo">
+                <label>Horas Consulta:</label
+                ><input id="horas" placeholder="HH:MM" />
+              </div>
+            </div>
+
+            <div class="columna">
+              <div class="campo">
+                <label>Día:</label><input id="dia" type="date" />
+              </div>
+              <div class="campo">
+                <label>Clave:</label>
+                <input id="clave" list="clavesList" placeholder="Código o clave" />
+                <datalist id="clavesList">
+                  <option value="p-7288577"></option>
+                  <option value="T402"></option>
+                  <option value="Q 5529799"></option>
+                  <option value="T-1187"></option>
+                </datalist>
+              </div>
+              <div class="campo">
+                <label>Enfermera:</label
+                ><input id="enfermera" placeholder="Nombre del Enfermero" />
+              </div>
+            </div>
+
+            <div class="columna">
+              <div class="campo">
+                <label style="min-width: 80px">Asegurados:</label>
+                <label style="display: flex; align-items: center; gap: 5px">
+                  <input type="checkbox" id="asegurados" style="margin: 0" />
+                  <span style="font-weight: normal">Sí</span>
+                </label>
+              </div>
+              <div class="campo">
+                <label style="min-width: 80px">Tipo:</label>
+                <div style="display: flex; gap: 15px">
+                  <label
+                    style="
+                      display: flex;
+                      align-items: center;
+                      gap: 5px;
+                      font-weight: normal;
+                    "
+                  >
+                    <input type="checkbox" id="titular" style="margin: 0" />
+                    Titular
+                  </label>
+                  <label
+                    style="
+                      display: flex;
+                      align-items: center;
+                      gap: 5px;
+                      font-weight: normal;
+                    "
+                  >
+                    <input type="checkbox" id="suplente" style="margin: 0" />
+                    Suplente
+                  </label>
+                </div>
+              </div>
+              <div class="campo" style="margin-top: 10px">
+                <label style="font-size: 11px; color: #666"
+                  >Firma Médico:</label
+                >
+              </div>
+              <div
+                style="
+                  border-bottom: 1px solid #999;
+                  width: 100%;
+                  margin-top: 5px;
+                "
+              ></div>
+            </div>
+          </div>
+
+          
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>N°</th>
+                  <th>NOMBRE COMPLETO</th>
+                  <th>MATRÍCULA</th>
+                  <th>EDAD</th>
+                  <th>SEXO</th>
+                  <th>CONSULTA</th>
+                  <th>TIPO ASEGURADO</th>
+                  <th>N° PRES</th>
+                  <th>LABORATORIO</th>
+                  <th>R X</th>
+                  <th>TRANSFERENCIAS</th>
+                  <th>OTROS</th>
+                  <th>PATOLOGÍA</th>
+                  <th>DIAGNÓSTICO</th>
+                </tr>
+              </thead>
+              <tbody id="tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- VISTA 2: ESTADÍSTICAS -->
+      <div id="vistaEstadisticas" class="hidden">
+        <div class="hoja">
+          <div class="header-institucional">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQuHtSV9CegBFAIc2r2DIkM4_YbX82BzcIE3w&s" alt="">
+            <div class="header-text">
+              SEGURO SOCIAL UNIVERSITARIO<br />UNIVERSIDAD NACIONAL "SIGLO
+              XX"<br />Llallagua - Potosí - Bolivia
+            </div>
+          </div>
+
+          <h1>📊 INFORME ESTADÍSTICO MÉDICO</h1>
+
+          <div class="stats-grid">
+            <div class="stats-card">
+              <h3>Pacientes por Tipo de Asegurado</h3>
+              <canvas id="chartAsegurado"></canvas>
+            </div>
+            <div class="stats-card">
+              <h3>Distribución por Sexo</h3>
+              <canvas id="chartSexo"></canvas>
+            </div>
+            <div class="stats-card">
+              <h3>Grupo Etario</h3>
+              <canvas id="chartEdad"></canvas>
+            </div>
+            <div class="stats-card">
+              <h3>Patologías</h3>
+              <canvas id="chartPatologia"></canvas>
+            </div>
+          </div>
+
+          <!-- RESUMEN DE ATENCIONES -->
+          <div class="table-wrap">
+            <h3>📋 Resumen de Atenciones</h3>
+            
+            <!-- Grid de tablas de resumen -->
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 15px; margin-top: 15px;">
+              
+              <!-- Tabla 1: Tipo de Consulta -->
+              <div>
+                <table>
+                  <thead>
+                    <tr>
+                      <th colspan="2" style="background: #2c5f8d; color: white;">🩺 Tipo de Consulta</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Primera Vez</td>
+                      <td id="tablaConsultaP">0</td>
+                    </tr>
+                    <tr>
+                      <td>Subsecuente</td>
+                      <td id="tablaConsultaS">0</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              
+              <!-- Tabla 2: Por Sexo -->
+              <div>
+                <table>
+                  <thead>
+                    <tr>
+                      <th colspan="2" style="background: #2c5f8d; color: white;">👥 Por Sexo</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Masculino</td>
+                      <td id="tablaSexoM">0</td>
+                    </tr>
+                    <tr>
+                      <td>Femenino</td>
+                      <td id="tablaSexoF">0</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              
+              <!-- Tabla 3: Tipo de Asegurado -->
+              <div>
+                <table>
+                  <thead>
+                    <tr>
+                      <th colspan="2" style="background: #2c5f8d; color: white;">🏥 Tipo de Asegurado</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Titulares</td>
+                      <td id="tablaTitulares">0</td>
+                    </tr>
+                    <tr>
+                      <td>Beneficiarios</td>
+                      <td id="tablaBeneficiarios">0</td>
+                    </tr>
+                    <tr>
+                      <td>Universitarios</td>
+                      <td id="tablaUniversitarios">0</td>
+                    </tr>
+                    <tr>
+                      <td>Particulares</td>
+                      <td id="tablaParticulares">0</td>
+                    </tr>
+                    <tr>
+                      <th>Total</th>
+                      <th id="tablaTotal">0</th>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              
+            </div>
+            
+            <!-- Tabla de Grupo Etario (ancho completo) -->
+            <div style="margin-top: 15px;">
+              <table>
+                <thead>
+                  <tr>
+                    <th colspan="7" style="background: #2c5f8d; color: white;">👶👨👴 Grupo Etario</th>
+                  </tr>
+                  <tr>
+                    <th>< 1 año</th>
+                    <th>1-4</th>
+                    <th>5-14</th>
+                    <th>15-44</th>
+                    <th>45-64</th>
+                    <th>65+</th>
+                    <th>Total</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td id="tablaEdad0">0</td>
+                    <td id="tablaEdad1">0</td>
+                    <td id="tablaEdad2">0</td>
+                    <td id="tablaEdad3">0</td>
+                    <td id="tablaEdad4">0</td>
+                    <td id="tablaEdad5">0</td>
+                    <th id="tablaEdadTotal">0</th>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            
+            <!-- Tabla de Patologías (ancho completo) -->
+            <div style="margin-top: 15px;">
+              <table>
+                <thead>
+                  <tr>
+                    <th colspan="2" style="background: #2c5f8d; color: white;">🦠 Atención por Patología</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Enfermedades del Sistema Respiratorio</td>
+                    <td id="tablaPatologia0">0</td>
+                  </tr>
+                  <tr>
+                    <td>Afecciones del Sistema Digestivo</td>
+                    <td id="tablaPatologia1">0</td>
+                  </tr>
+                  <tr>
+                    <td>Afecciones Musculo Esqueleticas</td>
+                    <td id="tablaPatologia2">0</td>
+                  </tr>
+                  <tr>
+                    <td>Enfermedades del Sistema Nervioso Central y Pereferico</td>
+                    <td id="tablaPatologia3">0</td>
+                  </tr>
+                  <tr>
+                    <td>Enfermedades Renales</td>
+                    <td id="tablaPatologia4">0</td>
+                  </tr>
+                  <tr>
+                    <td>Enfermedades Gineco - Obstétricas</td>
+                    <td id="tablaPatologia5">0</td>
+                  </tr>
+                  <tr>
+                    <td>Enfermedades de la Piel y Faneras</td>
+                    <td id="tablaPatologia6">0</td>
+                  </tr>
+                  <tr>
+                    <td>Afecciones Osteoarticuladas</td>
+                    <td id="tablaPatologia7">0</td>
+                  </tr>
+                  <tr>
+                    <td>Afecciones Metabólicas y Endocrinológicas</td>
+                    <td id="tablaPatologia8">0</td>
+                  </tr>
+                  <tr>
+                    <td>Afecciones Oftalmologicas</td>
+                    <td id="tablaPatologia9">0</td>
+                  </tr>
+                  <tr>
+                    <td>Afecciones del Sistema Cardiovascular</td>
+                    <td id="tablaPatologia10">0</td>
+                  </tr>
+                  <tr>
+                    <td>Control Prenatal</td>
+                    <td id="tablaPatologia11">0</td>
+                  </tr>
+                  <tr>
+                    <td>Otras Patologias</td>
+                    <td id="tablaPatologia12">0</td>
+                  </tr>
+                  <tr>
+                    <th>Total de Atenciones</th>
+                    <th id="tablaPatologiaTotal">0</th>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            
+          </div>
+        </div>
+      </div>
+
+      <!-- VISTA 3: REPORTES POR DÍA/MES/AÑO -->
+      <div id="vistaReportes" class="hidden">
+        <div class="hoja">
+          <div class="header-institucional">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQuHtSV9CegBFAIc2r2DIkM4_YbX82BzcIE3w&s" alt="">
+            <div class="header-text">
+              SEGURO SOCIAL UNIVERSITARIO<br />UNIVERSIDAD NACIONAL "SIGLO
+              XX"<br />Llallagua - Potosí - Bolivia
+            </div>
+          </div>
+
+          <h1>📅 REPORTES MÉDICOS HISTÓRICOS</h1>
+
+            <div style="display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-bottom: 20px;">
+             <!-- Los botones principales ahora están en el header fijo -->
+             <button
+               class="btn success"
+               id="imprimirReporteBtn"
+               style="display: none"
+             >
+               🖨 Imprimir Reporte
+             </button>
+             <button class="btn warning" id="exportarDatosBtn">
+               📊 Exportar a Excel (CSV)
+             </button>
+            </div>
+
+          <div class="filtros">
+            <div>
+              <label>Tipo de Reporte:</label>
+              <select id="tipoReporte">
+                <option value="dia">Por Día</option>
+                <option value="mes">Por Mes</option>
+                <option value="anio">Por Año</option>
+              </select>
+            </div>
+            <div id="filtroDia">
+              <label>Seleccionar Día:</label>
+              <input type="date" id="fechaDia" />
+            </div>
+            <div id="filtroMes" class="hidden">
+              <label>Mes:</label>
+              <select id="mes">
+                <option value="1">Enero</option>
+                <option value="2">Febrero</option>
+                <option value="3">Marzo</option>
+                <option value="4">Abril</option>
+                <option value="5">Mayo</option>
+                <option value="6">Junio</option>
+                <option value="7">Julio</option>
+                <option value="8">Agosto</option>
+                <option value="9">Septiembre</option>
+                <option value="10">Octubre</option>
+                <option value="11">Noviembre</option>
+                <option value="12">Diciembre</option>
+              </select>
+              <label>Año:</label>
+              <input
+                type="number"
+                id="anioMes"
+                min="2020"
+                max="2100"
+                value="2026"
+              />
+            </div>
+            <div id="filtroAnio" class="hidden">
+              <label>Año:</label>
+              <input
+                type="number"
+                id="anioSelect"
+                min="2020"
+                max="2100"
+                value="2026"
+              />
+            </div>
+            <button class="btn success" id="generarReporteBtn">
+              🔍 Generar Reporte
+            </button>
+          </div>
+
+          <div id="resultadoReporte"></div>
+
+          <div class="report-summary" id="reporteSummary" style="display: none">
+            <div class="summary-card">
+              <h3>Total Pacientes</h3>
+              <div class="value" id="sumTotalPacientes">0</div>
+            </div>
+            <div class="summary-card">
+              <h3>Titulares</h3>
+              <div class="value" id="sumTitulares">0</div>
+            </div>
+            <div class="summary-card">
+              <h3>Beneficiarios</h3>
+              <div class="value" id="sumBeneficiarios">0</div>
+            </div>
+            <div class="summary-card">
+              <h3>Universitarios</h3>
+              <div class="value" id="sumUniversitarios">0</div>
+            </div>
+          </div>
+
+          <div
+            class="table-wrap"
+            id="tablaReporteContainer"
+            style="display: none"
+          >
+            <!-- Tabla Agrupada (Por Defecto) -->
+            <table id="tableAgrupada">
+              <thead>
+                <tr>
+                  <th>Médico</th>
+                  <th>Total Pacientes</th>
+                  <th style="width: 50%;">Registros Diarios</th>
+                  <th>Acciones</th>
+                </tr>
+              </thead>
+              <tbody id="tablaReporte"></tbody>
+            </table>
+
+            <!-- Tabla Global (Oculta por defecto) -->
+             <div id="contenedorGlobal" style="display: none;">
+                <h3 style="text-align: center; color: var(--accent); margin: 15px 0;">📋 Listado Completo de Pacientes del Periodo</h3>
+                <button class="btn" onclick="generarEstadisticasGlobales()">📊 Ver Estadísticas de este Periodo</button>
+                <div class="table-wrap" style="margin-top: 10px; max-height: 600px; overflow-y: auto;">
+                  <table id="tableGlobal">
+                    <thead>
+                      <tr>
+                        <th>N°</th>
+                        <th>Fecha</th>
+                        <th>Médico</th>
+                        <th>Nombre</th>
+                        <th>Matrícula</th>
+                        <th>Edad</th>
+                        <th>Sexo</th>
+                        <th>Tipo</th>
+                        <th>Patología</th>
+                        <th>Diagnóstico</th>
+                      </tr>
+                    </thead>
+                    <tbody id="tbodyGlobal"></tbody>
+                  </table>
+                </div>
+             </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL OFFLINE -->
+    <div id="modalOffline" class="modal">
+      <div class="modal-content">
+        <span class="close-modal" onclick="cerrarModalOffline()">&times;</span>
+        <h2 id="tituloOffline" style="text-align: center; color: var(--accent);">📋 Informes Locales Pendientes</h2>
+        <div style="text-align: center; margin-bottom:15px; color: #666; font-size:14px;">
+           Estos son los registros guardados en tu navegador porque falló la conexión. 
+           Revisa que esté todo bien y pulsa "Sincronizar" en el aviso amarillo principal para subirlos.
+        </div>
+        <div class="table-wrap">
+          <table style="width: 100%; border-collapse: collapse;">
+             <tbody id="tbodyOffline">
+             </tbody>
+          </table>
+        </div>
+        <div style="text-align: center; margin-top: 20px;">
+            <button class="btn" style="background: #ccc;" onclick="cerrarModalOffline()">Cerrar</button>
+        </div>
+      </div>
+    </div>
+    <script src="js/script.js"></script>
+  </body>
+</html>

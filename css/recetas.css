@@ -1,0 +1,558 @@
+/* Estilos específicos para la página de Recetas */
+
+.receta-form {
+  position: relative;
+}
+
+.receta-form .header-institucional {
+  display: flex;
+  justify-content: space-between; /* Separar el bloque izquierdo de la fecha */
+  align-items: center;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--accent); /* Línea más fina */
+  margin-bottom: 15px;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.header-text {
+  font-size: 11px; /* Más pequeño */
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.recetario-title {
+  font-size: 16px; /* Más pequeño */
+  font-weight: 800;
+  color: var(--accent);
+  display: block;
+  margin-top: 2px;
+}
+
+.fecha-emision {
+  text-align: right;
+  background: #f1f5f9;
+  padding: 8px 12px;
+  border-radius: 6px;
+  border: 1px solid #e2e8f0;
+}
+
+.fecha-emision span:first-child {
+  font-size: 11px;
+  text-transform: uppercase;
+  color: #64748b;
+}
+
+.campo-receta {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 5px;
+}
+
+.receta-encabezado {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  padding: 12px;
+  margin: 10px 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.campo-receta label {
+  font-weight: 700;
+  color: var(--accent);
+  font-size: 9px; /* Más pequeño */
+  text-transform: uppercase;
+  letter-spacing: 0.2px;
+  width: 85px; /* Ancho fijo para alineación perfecta */
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.campo-receta.large {
+  grid-column: span 2;
+}
+
+.campo-receta.small {
+  grid-column: span 1;
+}
+
+.campo-receta label {
+  font-weight: 700;
+  color: var(--accent);
+  font-size: 10px; /* Más pequeño */
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  min-width: 90px; /* Ancho fijo para que luzcan alineados */
+  white-space: nowrap;
+}
+
+.campo-receta input,
+.campo-receta select {
+  flex: 1;
+  padding: 6px 10px; /* Más compacto */
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  font-size: 12px; /* Más pequeño */
+  font-weight: 500;
+  color: #1e293b;
+  background: white;
+  transition: all 0.2s ease;
+}
+
+.campo-receta input::placeholder {
+  color: #94a3b8;
+  font-weight: 400;
+}
+
+.campo-receta input:focus,
+.campo-receta select:focus {
+  outline: none;
+  border-color: var(--accent);
+  background: white;
+  box-shadow: 0 0 0 4px rgba(15, 76, 129, 0.08);
+  transform: translateY(-1px);
+}
+
+/* Tabla de medicamentos premium */
+#tablaMedicamentos {
+  font-size: 14px;
+  border-spacing: 0;
+  border-collapse: separate;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid #e2e8f0;
+}
+
+#tablaMedicamentos thead th {
+  background: linear-gradient(135deg, var(--accent) 0%, #1a5a9e 100%);
+  color: white;
+  padding: 10px 8px;
+}
+
+#tablaMedicamentos tbody td {
+  padding: 8px;
+  vertical-align: middle;
+}
+
+.btn-add-med,
+.btn-remove-med {
+  padding: 4px 10px !important;
+  font-size: 16px !important;
+  margin: 0 !important;
+}
+
+.btn-remove-med {
+  background: var(--danger) !important;
+}
+
+.med-nombre {
+  min-width: 200px;
+}
+
+.med-indicacion {
+  min-width: 250px;
+}
+
+/* Sección de firmas */
+.firmas-section {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+  margin-top: 30px;
+  padding: 20px;
+  background: #fafafa;
+  border-radius: 8px;
+}
+
+.firma-box {
+  text-align: center;
+}
+
+.firma-linea {
+  border-bottom: 1px solid #333;
+  margin-bottom: 8px;
+  height: 40px;
+}
+
+.firma-box span {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.firma-medico {
+  text-align: right;
+}
+
+.firma-medico .firma-titulo {
+  display: block;
+  font-weight: 600;
+  color: var(--accent);
+  margin-bottom: 5px;
+}
+
+.medico-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.medico-info span {
+  font-size: 13px;
+  color: #333;
+}
+
+/* Botones de la receta */
+.receta-botones {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* Lista de recetas */
+.recetas-lista {
+  margin-top: 20px;
+}
+
+.lista-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-bottom: 15px;
+}
+
+.lista-header h2 {
+  margin: 0;
+}
+
+.lista-controles {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.lista-controles input {
+  padding: 8px 15px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  font-size: 13px;
+  min-width: 250px;
+}
+
+.lista-controles input:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.lista-info {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 15px;
+  background: #e9f0f8;
+  border-radius: 6px;
+  margin-bottom: 15px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+#tablaRecetas {
+  font-size: 12px;
+}
+
+#tablaRecetas thead th {
+  background: #f1f5f9;
+  position: sticky;
+  top: 0;
+}
+
+#tablaRecetas tbody tr {
+  transition: background 0.2s;
+}
+
+#tablaRecetas tbody tr:hover {
+  background: #f8fafc;
+}
+
+.no-data {
+  text-align: center;
+  padding: 30px !important;
+  color: var(--muted);
+  font-style: italic;
+}
+
+/* Badges para tipo de paciente */
+.badge {
+  display: inline-block;
+  padding: 3px 8px;
+  border-radius: 12px;
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.badge-afiliado {
+  background: #d1fae5;
+  color: #065f46;
+}
+
+.badge-dependiente {
+  background: #dbeafe;
+  color: #1e40af;
+}
+
+.badge-titular {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.badge-inter {
+  background: #ede9fe;
+  color: #5b21b6;
+}
+
+/* Acciones de la tabla */
+.acciones-receta {
+  display: flex;
+  gap: 5px;
+  justify-content: center;
+}
+
+.acciones-receta button {
+  padding: 4px 8px !important;
+  font-size: 12px !important;
+  margin: 0 !important;
+}
+
+/* Animación de actualización */
+@keyframes pulse {
+  0% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+.actualizando {
+  animation: pulse 1s infinite;
+}
+
+/* Notificación de Nueva Receta */
+@keyframes flash-new {
+  0% {
+    background-color: rgba(66, 153, 225, 0.1);
+    border-left: 4px solid var(--accent);
+  }
+  50% {
+    background-color: rgba(66, 153, 225, 0.3);
+    border-left: 4px solid #f59e0b;
+  }
+  100% {
+    background-color: rgba(66, 153, 225, 0.1);
+    border-left: 4px solid var(--accent);
+  }
+}
+
+.nueva-receta {
+  animation: flash-new 2s infinite;
+  font-weight: bold;
+}
+.nueva-receta td {
+  color: #0f4c81; /* Un color ligeramente destacado para el texto */
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .receta-form .header-institucional {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .fecha-emision {
+    text-align: center;
+  }
+
+  .campo-receta {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .campo-receta label {
+    margin-bottom: 4px;
+  }
+
+  .firmas-section {
+    grid-template-columns: 1fr;
+  }
+
+  .lista-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .lista-controles {
+    flex-direction: column;
+  }
+
+  .lista-controles input {
+    min-width: 100%;
+  }
+}
+
+/* Estilos de impresión optimizados para formato 23cm x 8cm (Base flexible) */
+@media print {
+  @page {
+    size: 23cm auto; /* Ancho fijo, alto según contenido */
+    margin: 5mm; /* Zona de seguridad para la impresora */
+  }
+
+  body {
+    padding: 0;
+    margin: 0;
+    background: white !important;
+  }
+
+  .container {
+    width: 22cm !important; /* Ligeramente menor para no chocar con bordes */
+    min-height: 7cm !important;
+    height: auto !important;
+    padding: 0 !important;
+    margin: 0 auto !important; /* Centrado en la hoja */
+  }
+
+  .recetas-lista,
+  .receta-botones,
+  .btn-add-med,
+  .btn-remove-med,
+  #buscarReceta,
+  .lista-controles,
+  #tablaMedicamentos th:last-child,
+  #tablaMedicamentos td:last-child {
+    display: none !important;
+  }
+
+  .hoja {
+    box-shadow: none !important;
+    border: 1px solid #000 !important;
+    margin: 0 !important;
+    width: 100% !important;
+    min-height: 7.5cm !important;
+    height: auto !important;
+    padding: 6mm 8mm !important; /* Más aire por arriba y los lados */
+    box-sizing: border-box !important;
+    overflow: visible !important;
+  }
+
+  .receta-form .header-institucional {
+    border-bottom: 1px solid #000;
+    margin-bottom: 4px !important;
+    padding-bottom: 2px !important;
+  }
+
+  .header-left img {
+    height: 30px !important;
+  }
+
+  .header-text {
+    font-size: 8px !important;
+  }
+
+  .recetario-title {
+    font-size: 11px !important;
+  }
+
+  .fecha-emision {
+    padding: 1px 4px !important;
+    font-size: 8px !important;
+  }
+
+  .receta-encabezado {
+    border: none !important;
+    padding: 0 !important;
+    margin: 3px 0 !important;
+    gap: 3px !important;
+    display: grid !important;
+    grid-template-columns: repeat(3, 1fr) !important;
+  }
+
+  .campo-receta label {
+    width: 50px !important;
+    font-size: 7.5px !important;
+  }
+
+  .campo-receta input,
+  .campo-receta select,
+  #tablaMedicamentos .table-input {
+    font-size: 9px !important;
+    padding: 0 !important;
+    border: none !important;
+    border-bottom: 0.5px dotted #000 !important;
+    background: transparent !important;
+    appearance: none !important;
+  }
+
+  #tablaMedicamentos {
+    border: 1px solid #000;
+    margin-top: 5px !important;
+    width: 100% !important;
+  }
+
+  #tablaMedicamentos th,
+  #tablaMedicamentos td {
+    border: 1px solid #000;
+    padding: 1px 3px !important;
+    font-size: 9px !important;
+  }
+
+  #tablaMedicamentos thead th {
+    background: #f0f0f0 !important;
+    color: #000 !important;
+  }
+
+  /* Ajustar anchos para formato apaisado */
+  #tablaMedicamentos th:nth-child(2) {
+    width: 35% !important;
+  }
+  #tablaMedicamentos th:nth-child(4) {
+    width: 40% !important;
+  }
+  #tablaMedicamentos th:nth-child(5) {
+    width: 15% !important;
+  }
+
+  .firmas-section {
+    display: grid !important;
+    grid-template-columns: repeat(3, 1fr) !important;
+    gap: 10px !important;
+    margin-top: 10px !important;
+    padding-top: 5px !important;
+    page-break-inside: avoid;
+    clear: both;
+  }
+
+  .firma-linea {
+    border-bottom: 1px solid #000 !important;
+    height: 15px !important;
+  }
+
+  .firma-box span {
+    font-size: 7.5px !important;
+  }
+
+  input::placeholder {
+    color: transparent !important;
+  }
+}
